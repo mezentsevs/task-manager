@@ -15,12 +15,16 @@
 
         <div class="mb-4 flex flex-col gap-4 sm:flex-row">
             <Input
+                id="search"
                 v-model="searchQuery"
+                name="search"
                 placeholder="Search tasks..."
                 class="w-full sm:flex-1"
                 @input="debouncedSearch" />
             <select
+                id="status"
                 v-model="statusFilter"
+                name="status"
                 class="w-full sm:w-40 px-3 py-2 pr-8 border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 rounded-md shadow-sm">
                 <option value="">All statuses</option>
                 <option value="pending">Pending</option>
