@@ -10,7 +10,7 @@
                 <Input id="title" v-model="form.title" v-focus class="mb-4 w-full" required />
 
                 <InputLabel value="Description" />
-                <MarkdownEditor v-model="form.description" />
+                <MarkdownEditor v-model="form.description" class="mb-4" />
 
                 <InputLabel for="due_date" value="Due Date" />
                 <Input id="due_date" v-model="form.due_date" type="date" class="mb-4 w-full" />
