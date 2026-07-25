@@ -1,3 +1,4 @@
+@import './markdown.css';
 @import './scroll.css';
 
 @tailwind base;

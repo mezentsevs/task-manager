@@ -1,0 +1,39 @@
+.markdown-editor-wrapper .editor-preview,
+.markdown-viewer-wrapper .editor-preview {
+    @apply max-w-none prose dark:prose-invert;
+}
+
+.markdown-editor-wrapper .editor-preview h1,
+.markdown-viewer-wrapper .editor-preview h1 {
+    @apply text-2xl;
+}
+
+.markdown-editor-wrapper .editor-preview h2,
+.markdown-viewer-wrapper .editor-preview h2 {
+    @apply text-xl;
+}
+
+.markdown-editor-wrapper .editor-preview h3,
+.markdown-viewer-wrapper .editor-preview h3 {
+    @apply text-lg;
+}
+
+.markdown-editor-wrapper .editor-preview h4,
+.markdown-viewer-wrapper .editor-preview h4 {
+    @apply text-base;
+}
+
+.markdown-editor-wrapper .editor-preview h5,
+.markdown-viewer-wrapper .editor-preview h5 {
+    @apply text-sm;
+}
+
+.markdown-editor-wrapper .editor-preview h6,
+.markdown-viewer-wrapper .editor-preview h6 {
+    @apply text-xs;
+}
+
+.markdown-editor-wrapper .editor-preview a,
+.markdown-viewer-wrapper .editor-preview a {
+    @apply text-blue-500 dark:text-blue-400;
+}

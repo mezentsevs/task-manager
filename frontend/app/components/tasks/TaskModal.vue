@@ -1,6 +1,6 @@
 <template>
     <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-        <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-lg dark:bg-gray-800">
+        <div class="w-full max-w-xl p-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg">
             <Heading :level="2" class="text-xl mb-4">
                 {{ isViewing ? 'View Task' : isEditing ? 'Edit Task' : 'New Task' }}
             </Heading>
@@ -9,8 +9,8 @@
                 <InputLabel for="title" value="Title" />
                 <Input id="title" v-model="form.title" v-focus class="mb-4 w-full" required />
 
-                <InputLabel for="description" value="Description" />
-                <Textarea id="description" v-model="form.description" class="mb-4 w-full" />
+                <InputLabel value="Description" />
+                <MarkdownEditor v-model="form.description" />
 
                 <InputLabel for="due_date" value="Due Date" />
                 <Input id="due_date" v-model="form.due_date" type="date" class="mb-4 w-full" />
@@ -30,12 +30,11 @@
                     <PrimaryButton type="submit">Save</PrimaryButton>
                 </div>
             </form>
-            <div v-else class="max-h-[60vh] overflow-y-auto custom-scroll-textarea mb-4">
+            <div v-else class="mb-4">
                 <DetailField label="Title" :value="task?.title" />
                 <DetailField label="Description">
-                    <p class="text-gray-900 dark:text-gray-100 whitespace-pre-wrap break-words">
-                        {{ task?.description || '-' }}
-                    </p>
+                    <MarkdownViewer v-if="task?.description" :source="task.description" />
+                    <span v-else class="text-gray-900 dark:text-gray-100">-</span>
                 </DetailField>
                 <DetailField label="Due Date" :value="toDateInputFormat(task?.due_date) || '-'" />
                 <DetailField label="Status">
@@ -57,10 +56,11 @@ import ErrorMessage from '~/components/uikit/messages/ErrorMessage.vue';
 import Heading from '~/components/uikit/headings/Heading.vue';
 import Input from '~/components/uikit/inputs/Input.vue';
 import InputLabel from '~/components/uikit/inputs/partials/InputLabel.vue';
+import MarkdownEditor from '~/components/uikit/markdown/MarkdownEditor.vue';
+import MarkdownViewer from '~/components/uikit/markdown/MarkdownViewer.vue';
 import PrimaryButton from '~/components/uikit/buttons/PrimaryButton.vue';
 import SecondaryButton from '~/components/uikit/buttons/SecondaryButton.vue';
 import TaskStatus from '~/components/tasks/TaskStatus.vue';
-import Textarea from '~/components/uikit/inputs/Textarea.vue';
 
 import type { Task } from '~/types/TaskTypes';
 
