@@ -31,6 +31,7 @@ Based on tech stack:
 - Full CRUD for tasks with validation, policies, and service layer,
 - Paginated task list with filtering by status and sorting by due date and status,
 - Search with debounce (300ms) and query parameter synchronisation,
+- Markdown support with toolbar and preview for task descriptions,
 - Responsive design with dark/light theme support,
 - Reusable UI component library (buttons, inputs, links, etc.),
 - FormRequests and DTOs on the backend,
