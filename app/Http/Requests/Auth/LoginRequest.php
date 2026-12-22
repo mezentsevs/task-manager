@@ -14,8 +14,8 @@ class LoginRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'email' => 'bail|required|string|email|max:64',
-            'password' => 'bail|required|string|max:255',
+            'email' => 'bail|required|string|email',
+            'password' => 'bail|required|string',
         ];
     }
 }
