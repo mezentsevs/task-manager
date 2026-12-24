@@ -1,11 +1,11 @@
 services:
     laravel.test:
         build:
-            context: './vendor/laravel/sail/runtimes/8.5'
+            context: './docker/8.6'
             dockerfile: Dockerfile
             args:
                 WWWGROUP: '${WWWGROUP}'
-        image: 'sail-8.5/app'
+        image: 'sail-8.6/app'
         extra_hosts:
             - 'host.docker.internal:host-gateway'
         ports:
@@ -23,7 +23,7 @@ services:
         depends_on: {}
 
     nuxt:
-        image: 'node:20-alpine'
+        image: 'node:26-alpine'
         working_dir: /var/www/html/frontend
         environment:
             HOST: 0.0.0.0
